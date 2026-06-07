@@ -17,19 +17,19 @@ const namesByCategory: Record<string, string[]> = {
   "hardware-accessories": ["Padlock", "Shelf Bracket", "Utility Hook Pack", "Cabinet Pull Set", "Door Stop", "Chain Roll", "Storage Organizer"]
 };
 
-const paletteByCategory: Record<string, string> = {
-  "power-tools": "from-slate-800 via-slate-600 to-orange-500",
-  "hand-tools": "from-zinc-800 via-zinc-600 to-amber-500",
-  "paint-decorating": "from-sky-800 via-teal-500 to-orange-300",
-  plumbing: "from-cyan-900 via-blue-500 to-slate-300",
-  electrical: "from-yellow-600 via-orange-500 to-slate-800",
-  "building-materials": "from-stone-700 via-stone-500 to-emerald-700",
-  "fasteners-fixings": "from-neutral-800 via-neutral-500 to-slate-300",
-  "safety-equipment": "from-orange-600 via-yellow-400 to-slate-800",
-  "lawn-garden": "from-emerald-800 via-green-500 to-lime-300",
-  "cleaning-supplies": "from-blue-800 via-cyan-500 to-zinc-100",
-  "adhesives-sealants": "from-slate-700 via-rose-500 to-orange-300",
-  "hardware-accessories": "from-zinc-800 via-slate-500 to-sky-400"
+const assetsByCategory: Record<string, string[]> = {
+  "power-tools": ["/products/power-drill.jpg", "/products/power-saw.jpg", "/products/hand-sockets.jpg"],
+  "hand-tools": ["/products/hand-wrenches.jpg", "/products/hand-sockets.jpg", "/products/fasteners-screws.jpg"],
+  "paint-decorating": ["/products/paint-buckets.jpg", "/products/paint-roller.jpg", "/products/adhesive-sealing.jpg"],
+  plumbing: ["/products/plumbing-faucet.jpg", "/products/hand-wrenches.jpg", "/products/fasteners-screws.jpg"],
+  electrical: ["/products/electrical-meter.jpg", "/products/electrical-panel.jpg", "/products/electrical-wires.jpg"],
+  "building-materials": ["/products/building-bricks.jpg", "/products/building-saw.jpg", "/products/safety-helmet.jpg"],
+  "fasteners-fixings": ["/products/fasteners-screws.jpg", "/products/hand-wrenches.jpg", "/products/hand-sockets.jpg"],
+  "safety-equipment": ["/products/safety-helmet.jpg", "/products/building-saw.jpg", "/products/electrical-panel.jpg"],
+  "lawn-garden": ["/products/garden-tools.jpg", "/products/garden-table.jpg", "/products/cleaning-supplies.jpg"],
+  "cleaning-supplies": ["/products/cleaning-supplies.jpg", "/products/garden-tools.jpg", "/products/paint-buckets.jpg"],
+  "adhesives-sealants": ["/products/adhesive-glue-gun.jpg", "/products/adhesive-sealing.jpg", "/products/paint-roller.jpg"],
+  "hardware-accessories": ["/products/hardware-hooks.jpg", "/products/fasteners-screws.jpg", "/products/hand-sockets.jpg"]
 };
 
 const productsBase = categories.flatMap((category, categoryIndex) =>
@@ -42,6 +42,8 @@ const productsBase = categories.flatMap((category, categoryIndex) =>
     const brand = brands[(categoryIndex + itemIndex) % brands.length];
     const price = Number((8.99 + categoryIndex * 7 + itemIndex * 12.75 + (category.slug === "building-materials" ? 35 : 0)).toFixed(2));
     const stockSeed = categoryIndex + itemIndex;
+    const categoryAssets = assetsByCategory[category.slug];
+    const image = categoryAssets[itemIndex % categoryAssets.length];
     return {
       id: `prod-${String(idNumber).padStart(3, "0")}`,
       slug,
@@ -52,8 +54,8 @@ const productsBase = categories.flatMap((category, categoryIndex) =>
       department: category.department,
       description: `${name} is selected for dependable job-site performance, practical everyday use, and fast pickup from local stock.`,
       price,
-      image: paletteByCategory[category.slug],
-      images: [paletteByCategory[category.slug], "from-slate-700 via-zinc-500 to-stone-200", "from-emerald-800 via-teal-500 to-orange-400"],
+      image,
+      images: [image, categoryAssets[(itemIndex + 1) % categoryAssets.length], categoryAssets[(itemIndex + 2) % categoryAssets.length]],
       rating: Number((3.9 + ((stockSeed % 9) / 10)).toFixed(1)),
       reviewCount: 12 + stockSeed * 3,
       tags: [

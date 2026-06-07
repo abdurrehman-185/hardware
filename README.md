@@ -116,6 +116,16 @@ src/data/faqs.ts
 src/data/projectGuides.ts
 ```
 
+## Product Images
+
+Product photos are stored locally in:
+
+```text
+public/products
+```
+
+The current images were sourced from Pexels free stock photography and assigned by category in `src/data/products.ts`. Pexels allows use in websites and templates, but for a real store you should replace these with actual product photography or supplier-approved images.
+
 Brand colors are exposed as CSS variables in:
 
 ```text
