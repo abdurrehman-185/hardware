@@ -1,0 +1,12 @@
+import type { Deal } from "@/types";
+
+export const deals: Deal[] = [
+  { id: "deal-weekly-tools", title: "Weekly Tool Upgrade", category: "Weekly deals", description: "Save on selected drill, driver, and saw bundles for fast site work.", discountLabel: "10% off", expiryDate: "2026-07-15", promoCode: "BUILD10", productIds: ["prod-001", "prod-002", "prod-003"] },
+  { id: "deal-bulk-materials", title: "Bulk Material Drop", category: "Bulk buys", description: "Contractor pricing on cement, drywall, timber, and blocks.", discountLabel: "Volume pricing", expiryDate: "2026-08-01", promoCode: "CONTRACTOR15", productIds: ["prod-051", "prod-052", "prod-053"] },
+  { id: "deal-clearance", title: "Clearance Counter", category: "Clearance", description: "Limited stock closeouts on accessories, storage, and seasonal lines.", discountLabel: "Up to 35% off", expiryDate: "2026-06-30", promoCode: "CLEAR35", productIds: ["prod-071", "prod-102", "prod-103"] },
+  { id: "deal-paint-room", title: "Paint a Room Pack", category: "Seasonal", description: "Paint, rollers, tape, tray, and drop cloth in one project-ready bundle.", discountLabel: "$25 bundle saving", expiryDate: "2026-07-05", promoCode: "PAINT25", productIds: ["prod-021", "prod-023", "prod-025"] },
+  { id: "deal-safety", title: "Safety Essentials", category: "Contractor specials", description: "Stock the crew with gloves, glasses, masks, and vests.", discountLabel: "Buy 5, save 15%", expiryDate: "2026-07-22", promoCode: "SAFETY15", productIds: ["prod-071", "prod-072", "prod-073"] },
+  { id: "deal-garden", title: "Weekend Garden Reset", category: "Seasonal", description: "Outdoor tools and cleanup supplies for fast garden upgrades.", discountLabel: "12% off", expiryDate: "2026-07-18", promoCode: "GREEN12", productIds: ["prod-081", "prod-082", "prod-091"] },
+  { id: "deal-electrical", title: "Electrical Rough-In Offer", category: "Bulk buys", description: "Wire, boxes, outlets, conduit, and lighting for remodel work.", discountLabel: "Trade pack pricing", expiryDate: "2026-08-10", promoCode: "VOLTAGE", productIds: ["prod-041", "prod-042", "prod-045"] },
+  { id: "deal-freeship", title: "Local Delivery Saver", category: "Weekly deals", description: "Free local delivery on qualifying carts over the threshold.", discountLabel: "Free delivery", expiryDate: "2026-09-01", promoCode: "FREESHIP", productIds: ["prod-001", "prod-021", "prod-051"] }
+];

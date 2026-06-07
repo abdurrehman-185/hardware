@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #12352f;
+  --color-secondary: #f97316;
+  --color-accent: #256f8f;
+  --color-ink: #172126;
+  --color-muted: #66737c;
+  --color-paper: #f4f6f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(249, 115, 22, 0.45);
+  outline-offset: 2px;
+}
+
+.container-shell {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.industrial-grid {
+  background-image:
+    linear-gradient(rgba(18, 53, 47, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 53, 47, 0.06) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+
+.product-visual {
+  position: relative;
+  overflow: hidden;
+}
+
+.product-visual::before {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border: 2px solid rgba(255, 255, 255, 0.36);
+  transform: rotate(-12deg);
+}
+
+.product-visual::after {
+  content: "";
+  position: absolute;
+  width: 58%;
+  height: 18%;
+  right: -8%;
+  bottom: 18%;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.26);
+  transform: rotate(-24deg);
+}
